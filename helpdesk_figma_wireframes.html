@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Ticketing Helpdesk — Figma Wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #1C1C1E;
+    --canvas-grid: rgba(255,255,255,0.04);
+    --frame-bg: #2C2C2E;
+    --frame-border: #3A3A3C;
+    --label-color: #8E8E93;
+    --label-active: #FF6B35;
+    --white: #FFFFFF;
+    --navy: #1A3557;
+    --navy-light: #2A4F77;
+    --accent: #FF6B35;
+    --blue: #3B82F6;
+    --amber: #F59E0B;
+    --green: #10B981;
+    --red: #EF4444;
+    --text-1: #111827;
+    --text-2: #6B7280;
+    --text-3: #9CA3AF;
+    --border: #E5E7EB;
+    --bg-1: #FFFFFF;
+    --bg-2: #F9FAFB;
+    --bg-3: #F3F4F6;
+    --phone-w: 220px;
+    --phone-h: 420px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--canvas);
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Canvas grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Top toolbar */
+  .toolbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 48px;
+    background: #2C2C2E;
+    border-bottom: 1px solid #3A3A3C;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 16px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .toolbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .toolbar-logo-icon {
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--navy), var(--accent));
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+
+  .toolbar-divider {
+    width: 1px;
+    height: 20px;
+    background: #3A3A3C;
+  }
+
+  .toolbar-info {
+    font-size: 11px;
+    color: var(--label-color);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .toolbar-tag {
+    background: rgba(255,107,53,0.15);
+    border: 1px solid rgba(255,107,53,0.3);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-left: auto;
+  }
+
+  /* Main canvas */
+  .canvas {
+    position: relative;
+    z-index: 1;
+    padding: 80px 40px 60px;
+  }
+
+  .canvas-title {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .canvas-title h1 {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+
+  .canvas-title p {
+    font-size: 11px;
+    color: var(--label-color);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Frames grid */
+  .frames-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Individual frame */
+  .frame-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .frame-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--label-color);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.3px;
+  }
+
+  .frame-label-num {
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .frame-name {
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  /* Phone frame */
+  .phone-frame {
+    width: var(--phone-w);
+    background: var(--bg-1);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 2px solid #3A3A3C;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.5),
+      0 20px 60px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+    position: relative;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Notch */
+  .phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 20px;
+    background: #1C1C1E;
+    border-radius: 0 0 14px 14px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .notch-camera {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2C2C2E;
+    border: 1px solid #444;
+  }
+
+  .notch-speaker {
+    width: 32px;
+    height: 4px;
+    background: #2C2C2E;
+    border-radius: 2px;
+  }
+
+  /* Status bar */
+  .sb {
+    height: 36px;
+    background: var(--navy);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0 12px 6px;
+    gap: 5px;
+  }
+
+  .sb-icon {
+    width: 12px;
+    height: 8px;
+    opacity: 0.7;
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
+  }
+
+  .sb-icon span {
+    background: white;
+    border-radius: 1px;
+  }
+
+  .sb-time {
+    font-size: 8px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    margin-right: auto;
+    margin-bottom: 1px;
+  }
+
+  /* App bar */
+  .appbar {
+    background: var(--navy);
+    padding: 7px 12px 9px;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    letter-spacing: -0.1px;
+  }
+
+  .appbar-back {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    opacity: 0.8;
+  }
+
+  .appbar-back svg { width: 100%; height: 100%; }
+
+  .appbar-action {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5px;
+    opacity: 0.8;
+  }
+
+  .appbar-action span {
+    display: block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  /* Screen body */
+  .screen-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow: hidden;
+    flex: 1;
+    background: var(--bg-2);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+
+  .card.blue-tint { background: #EFF6FF; border-color: #BFDBFE; }
+  .card.amber-tint { background: #FFFBEB; border-color: #FDE68A; }
+  .card.green-tint { background: #ECFDF5; border-color: #A7F3D0; }
+  .card.red-tint { background: #FEF2F2; border-color: #FECACA; }
+  .card.navy { background: var(--navy); border-color: var(--navy); color: white; }
+
+  /* Typography */
+  .label { font-size: 8px; color: var(--text-2); margin-bottom: 2px; font-weight: 500; letter-spacing: 0.2px; }
+  .body-sm { font-size: 9px; color: var(--text-1); }
+  .body-xs { font-size: 8px; color: var(--text-2); }
+  .caption { font-size: 7px; color: var(--text-3); }
+  .title-sm { font-size: 10px; font-weight: 600; color: var(--text-1); }
+  .title-xs { font-size: 9px; font-weight: 600; color: var(--text-1); }
+  .section-title { font-size: 9px; font-weight: 600; color: var(--text-1); letter-spacing: -0.1px; }
+
+  /* Input */
+  .input {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 9px;
+    color: var(--text-3);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .input.filled { color: var(--text-1); }
+  .input.focused { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(26,53,87,0.1); }
+
+  .input-label { font-size: 8px; font-weight: 500; color: var(--text-2); margin-bottom: 2px; }
+
+  /* Buttons */
+  .btn {
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 9px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.1px;
+  }
+
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-accent { background: var(--accent); color: white; }
+  .btn-outline { border: 1.5px solid var(--border); color: var(--text-1); background: white; }
+  .btn-danger { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+
+  /* Chips / Badges */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 6px;
+    border-radius: 20px;
+    font-size: 7.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .chip-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+  .chip-blue { background: #DBEAFE; color: #1D4ED8; }
+  .chip-amber { background: #FEF3C7; color: #92400E; }
+  .chip-green { background: #D1FAE5; color: #065F46; }
+  .chip-red { background: #FEE2E2; color: #991B1B; }
+  .chip-gray { background: var(--bg-3); color: var(--text-2); }
+  .chip-orange { background: #FFF7ED; color: #C2410C; }
+
+  /* Row utility */
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .row.between { justify-content: space-between; }
+
+  /* Grid 2 col */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+
+  /* Stat card */
+  .stat-card {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align: center;
+  }
+
+  .stat-num { font-size: 16px; font-weight: 700; line-height: 1; margin-bottom: 2px; }
+  .stat-lbl { font-size: 7.5px; color: var(--text-2); font-weight: 500; }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--border); }
+
+  /* Avatar */
+  .avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    border-top: 1px solid var(--border);
+    display: flex;
+    background: var(--bg-1);
+    padding: 6px 0 8px;
+  }
+
+  .nav-item {
+    flex: 1;
+    text-align: center;
+    font-size: 7.5px;
+    color: var(--text-3);
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .nav-item.active { color: var(--navy); }
+
+  .nav-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--bg-3);
+  }
+
+  .nav-icon.active { background: var(--navy); }
+
+  /* Tab bar */
+  .tab-bar {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: white;
+  }
+
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 6px 0;
+    font-size: 8px;
+    color: var(--text-3);
+    font-weight: 500;
+    position: relative;
+  }
+
+  .tab.active {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* Search bar */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 8px;
+  }
+
+  .search-icon {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--text-3);
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .search-icon::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    right: -3px;
+    width: 5px;
+    height: 1.5px;
+    background: var(--text-3);
+    border-radius: 1px;
+    transform: rotate(45deg);
+  }
+
+  /* Timeline */
+  .timeline-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .timeline-track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding-top: 1px;
+  }
+
+  .timeline-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .timeline-line {
+    width: 1.5px;
+    height: 14px;
+    background: var(--border);
+  }
+
+  .timeline-line.done { background: rgba(16,185,129,0.4); }
+
+  /* Switch */
+  .switch {
+    width: 26px;
+    height: 14px;
+    border-radius: 7px;
+    background: var(--navy);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .switch-knob {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: white;
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  /* FAB */
+  .fab {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: 44px;
+    right: 10px;
+    box-shadow: 0 4px 12px rgba(255,107,53,0.4);
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  /* Attach area */
+  .attach-area {
+    border: 1.5px dashed var(--border);
+    border-radius: 7px;
+    padding: 8px;
+    text-align: center;
+    font-size: 8px;
+    color: var(--text-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .attach-icon {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Comment */
+  .comment-bubble {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 7px;
+    font-size: 8px;
+    color: var(--text-2);
+    line-height: 1.4;
+  }
+
+  /* Notification dot */
+  .notif-badge {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 1.5px solid var(--navy);
+    flex-shrink: 0;
+  }
+
+  /* Prio selector */
+  .prio-btn {
+    border-radius: 6px;
+    padding: 4px;
+    text-align: center;
+    font-size: 7.5px;
+    font-weight: 600;
+    border: 1.5px solid;
+  }
+
+  /* Info banner */
+  .info-banner {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 8px;
+    color: #1D4ED8;
+    line-height: 1.4;
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 0;
+  }
+
+  .scroll-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .scroll-dot.active {
+    background: var(--navy);
+    width: 12px;
+    border-radius: 2px;
+  }
+
+  /* Section row */
+  .section-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .link-text { font-size: 8px; color: var(--accent); font-weight: 500; cursor: pointer; }
+
+  /* Selection highlight */
+  .frame-wrapper:hover .phone-frame {
+    border-color: var(--accent);
+    box-shadow:
+      0 0 0 1px rgba(255,107,53,0.3),
+      0 20px 60px rgba(0,0,0,0.5);
+    transition: all 0.2s ease;
+  }
+
+  /* Annotations */
+  .annotations {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: var(--phone-w);
+  }
+
+  .annotation {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 8.5px;
+    color: var(--label-color);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .annotation-line {
+    width: 12px;
+    height: 1px;
+    background: rgba(255,107,53,0.5);
+    flex-shrink: 0;
+  }
+
+  /* Spacing token labels */
+  .spec-row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .spec-badge {
+    font-size: 7px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 3px;
+    padding: 1px 4px;
+    color: rgba(255,255,255,0.4);
+    font-family: 'JetBrains Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <div class="toolbar-logo">
+    <div class="toolbar-logo-icon">🎫</div>
+    E-Ticketing Helpdesk
+  </div>
+  <div class="toolbar-divider"></div>
+  <span class="toolbar-info">Wireframes · 8 Halaman · Mobile</span>
+  <div class="toolbar-divider"></div>
+  <span class="toolbar-info">Universitas Airlangga · 2026</span>
+  <div class="toolbar-tag">8 Frames</div>
+</div>
+
+<!-- Canvas -->
+<div class="canvas">
+  <div class="canvas-title">
+    <h1>E-Ticketing Helpdesk — UI Wireframes</h1>
+    <p>Mobile App · 220 × 420px · Figma-style annotation</p>
+  </div>
+
+  <div class="frames-grid">
+
+    <!-- ===================== PAGE 1: SPLASH ===================== -->
+    <div class="frame-wrapper">
+      <div class="frame-label">
+        <div class="frame-label-num">1</div>
+        <span class="frame-name">Splash Screen</span>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-notch">
+          <div class="notch-speaker"></div>
+          <div class="notch-camera"></div>
+        </div>
+        <div style="height:100%;display:flex;flex-direction:column">
+          <div style="flex:1;background:linear-gradient(160deg,#1A3557 0%,#0D1F33 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;min-height:380px">
+            <!-- Logo container -->
+            <div style="position:relative">
+              <div style="width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)">
+                <div style="width:32px;height:24px;border:2px solid white;border-radius:4px;position:relative">
+                  <div style="position:absolute;top:4px;left:5px;right:5px;height:8px;border-top:2px solid white;border-radius:2px"></div>
+                  <div style="position:absolute;top:4px;left:50%;width:1px;height:6px;background:rgba(255,255,255,0.5)"></div>
+                </div>
+              </div>
+              <div style="position:absolute;bottom:-4px;right:-4px;width:20px;height:20px;background:var(--accent);border-radius:50%;border:2px solid #0D1F33;display:flex;align-items:center;justify-content:center">
+                <div style="width:6px;height:6px;border-right:1.5px solid white;border-top:1.5px solid white;transform:rotate(45deg);margin-left:-2px"></div>
+              </div>
+            </div>
+
+            <!-- App name -->
+            <div style="text-align:center">
+              <p style="color:white;font-size:18px;font-weight:700;letter-spacing:-0.5px">E-Ticketing</p>
+              <p style="color:rgba(255,255,255,0.5);font-size:10px;letter-spacing:4px;font-weight:400;margin-top:2px">HELPDESK</p>
+            </div>
+
+            <!-- University badge -->
+            <div style="background:rgba(255,107,53,0.15);border:1px solid rgba(255,107,53,0.35);border-radius:20px;padding:4px 14px;margin-top:4px">
+              <p style="color:#FF8F67;font-size:9px;font-weight:500">Universitas Airlangga</p>
+            </div>
+
+            <!-- Loading spinner -->
+            <div style="margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:8px">
+              <div style="width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,0.1);border-top-color:rgba(255,255,255,0.8)"></div>
+              <p style="color:rgba(255,255,255,0.3);font-size:8px;letter-spacing:1px">MEMUAT...</p>
+            </div>
+
+            <!-- Version -->
+            <p style="position:absolute;bottom:16px;color:rgba(255,255,255,0.2);font-size:7px">v1.0.0 · © 2026</p>
+          </div>
+        </div>
+      </div>
+      <div class="annotations">
+        <div class="annotation"><div class="annotation-line"></div>Gradient bg #1A3557 → #0D1F33</div>
+        <div class="annotation"><div class="annotation-line"></div>Loading spinner + version tag</div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 2: LOGIN ===================== -->
+    <div class="frame-wrapper">
+      <div class="frame-label">
+        <div class="frame-label-num">2</div>
+        <span class="frame-name">Login</span>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-notch">
+          <div class="notch-speaker"></div>
+          <div class="notch-camera"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;height:100%">
+          <!-- Header -->
+          <div style="background:var(--navy);padding:32px 14px 18px;border-radius:0 0 20px 20px">
+            <div style="width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:10px">
+              <div style="width:12px;height:10px;border:1.5px solid white;border-radius:2px"></div>
+            </div>
+            <p style="color:white;font-size:14px;font-weight:700;margin-bottom:3px">Selamat Datang</p>
+            <p style="color:rgba(255,255,255,0.55);font-size:9px">Masuk ke E-Ticketing Helpdesk</p>
+          </div>
+
+          <!-- Form -->
+          <div style="padding:14px;display:flex;flex-direction:column;gap:8px;flex:1;background:var(--bg-2)">
+            <div>
+              <div class="input-label">Username</div>
+              <div class="input">
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="#9CA3AF" stroke-width="1.5"/><path d="M2 13c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#9CA3AF" stroke-width="1.5"/></svg>
+                <span>Masukkan username</span>
+              </div>
+            </div>
+            <div>
+              <div class="input-label">Password</div>
+              <div class="input" style="justify-content:space-between">
+                <span>••••••••</span>
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M1 8s3-6 7-6 7 6 7 6-3 6-7 6-7-6-7-6z" stroke="#9CA3AF" stroke-width="1.5"/><circle cx="8" cy="8" r="2" stroke="#9CA3AF" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <span class="link-text">Lupa Password?</span>
+            </div>
+            <div class="btn btn-primary" style="margin-top:2px">Masuk</div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div class="divider" style="flex:1"></div>
+              <span style="font-size:8px;color:var(--text-3)">atau</span>
+              <div class="divider" style="flex:1"></div>
+            </div>
+            <div class="btn btn-outline" style="display:flex;align-items:center;justify-content:center;gap:5px">
+              <div style="width:10px;height:10px;border-radius:2px;background:#4285F4"></div>
+              <span>Masuk dengan SSO UNAIR</span>
+            </div>
+            <div style="text-align:center;font-size:8px;color:var(--text-2)">
+              Belum punya akun? <span class="link-text">Daftar Sekarang</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="annotations">
+        <div class="annotation"><div class="annotation-line"></div>Header navy + rounded bottom</div>
+        <div class="annotation"><div class="annotation-line"></div>SSO UNAIR option</div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 3: REGISTER ===================== -->
+    <div class="frame-wrapper">
+      <div class="frame-label">
+        <div class="frame-label-num">3</div>
+        <span class="frame-name">Register</span>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-notch">
+          <div class="notch-speaker"></div>
+          <div class="notch-camera"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;height:100%">
+          <div class="sb" style="height:32px;padding-top:18px"></div>
+          <div class="appbar">
+            <div class="appbar-back">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span>Daftar Akun</span>
+            <div style="width:18px"></div>
+          </div>
+          <div style="padding:12px 12px 6px;background:white;border-bottom:1px solid var(--border)">
+            <p class="title-sm">Buat Akun Baru</p>
+            <p class="body-xs" style="margin-top:2px">Lengkapi data diri untuk mendaftar</p>
+          </div>
+          <div style="padding:10px;display:flex;flex-direction:column;gap:7px;flex:1;background:var(--bg-2)">
+            <div>
+              <div class="input-label">Nama Lengkap <span style="color:var(--accent)">*</span></div>
+              <div class="input">Masukkan nama lengkap</div>
+            </div>
+            <div>
+              <div class="input-label">Email <span style="color:var(--accent)">*</span></div>
+              <div class="input">contoh@student.unair.ac.id</div>
+            </div>
+            <div>
+              <div class="input-label">Username <span style="color:var(--accent)">*</span></div>
+              <div class="input">Masukkan username unik</div>
+            </div>
+            <div class="grid2">
+              <div>
+                <div class="input-label">Password *</div>
+                <div class="input">Minimal 8 karakter</div>
+              </div>
+              <div>
+                <div class="input-label">Konfirmasi *</div>
+                <div class="input">Ulangi password</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:5px;padding:6px 0">
+              <div style="width:10px;height:10px;border:1.5px solid var(--border);border-radius:3px;flex-shrink:0;margin-top:1px;background:var(--navy);display:flex;align-items:center;justify-content:center">
+                <div style="width:5px;height:3px;border-left:1.5px solid white;border-bottom:1.5px solid white;transform:rotate(-45deg);margin-top:-1px"></div>
+              </div>
+              <span style="font-size:7.5px;color:var(--text-2);line-height:1.4">Saya setuju dengan <span class="link-text">Syarat & Ketentuan</span> yang berlaku</span>
+            </div>
+            <div class="btn btn-primary">Daftar Sekarang</div>
+            <div style="text-align:center;font-size:8px;color:var(--text-2)">
+              Sudah punya akun? <span class="link-text">Masuk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="annotations">
+        <div class="annotation"><div class="annotation-line"></div>Form 5 fields + T&C checkbox</div>
+        <div class="annotation"><div class="annotation-line"></div>Back navigation to Login</div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 4: DASHBOARD ===================== -->
+    <div class="frame-wrapper">
+      <div class="frame-label">
+        <div class="frame-label-num">4</div>
+        <span class="frame-name">Dashboard</span>
+      </div>
+      <div class="phone-frame" style="position:relative">
+        <div class="phone-notch">
+          <div class="notch-speaker"></div>
+          <div class="notch-camera"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;height:100%">
+          <div class="sb" style="padding-top:18px;padding-bottom:0;height:32px"></div>
+          <div class="appbar">
+            <span>Dashboard</span>
+            <div style="display:flex;gap:6px;align-items:center">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M14 12H2M14 8H2M14 4H2" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <div style="position:relative">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2a5 5 0 00-5 5c0 3 1.5 4 2 5h6c.5-1 2-2 2-5a5 5 0 00-5-5z" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/><path d="M6 14c0 1.1.9 2 2 2s2-.9 2-2" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/></svg>
+                <div class="notif-badge" style="position:absolute;top:-2px;right:-2px"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-body">
+            <!-- User greeting -->
+            <div class="card navy" style="display:flex;align-items:center;gap:8px;padding:8px 10px">
+              <div class="avatar" style="background:rgba(255,255,255,0.15)">JD</div>
+              <div>
+                <p style="color:white;font-size:9px;font-weight:600">Halo, John Doe 👋</p>
+                <p style="color:rgba(255,255,255,0.55);font-size:7.5px">Mahasiswa · Aktif</p>
+              </div>
+              <div style="margin-left:auto;background:rgba(255,107,53,0.25);border-radius:20px;padding:2px 8px">
+                <span style="font-size:7px;color:#FF8F67;font-weight:500">User</span>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="section-title">Ringkasan Tiket</div>
+            <div class="grid2">
+              <div class="stat-card"><div class="stat-num" style="color:var(--navy)">24</div><div class="stat-lbl">Total Tiket</div></div>
+              <div class="stat-card"><div class="stat-num" style="color:#1D4ED8">8</div><div class="stat-lbl">Open</div></div>
+              <div class="stat-card"><div class="stat-num" style="color:#92400E">6</div><div class="stat-lbl">In Progress</div></div>
+              <div class="stat-card"><div class="stat-num" style="color:#065F46">10</div><div class="stat-lbl">Resolved</div></div>
+            </div>
+
+            <!-- Quick actions -->
+            <div class="section-title">Aksi Cepat</div>
+            <div class="grid2">
+              <div class="btn btn-accent">+ Buat Tiket</div>
+              <div class="btn btn-outline">Lihat Semua</div>
+            </div>
+
+            <!-- Recent tickets -->
+            <div class="section-row">
+              <span class="section-title">Tiket Terbaru</span>
+              <span class="link-text">Lihat Semua →</span>
+            </div>
+            <div class="card blue-tint" style="padding:6px 8px">
+              <div class="row between">
+                <span class="title-xs" style="flex:1;margin-right:6px">Koneksi internet tidak stabil</span>
+                <div class="chip chip-red">High</div>
+              </div>
+              <div class="row" style="margin-top:3px;gap:4px">
+                <div class="chip chip-blue"><div class="chip-dot" style="background:#3B82F6"></div>Open</div>
+                <span class="caption">13 Apr 2026</span>
+              </div>
+            </div>
+            <div class="card amber-tint" style="padding:6px 8px">
+              <div class="row between">
+                <span class="title-xs" style="flex:1;margin-right:6px">Printer lantai 2 rusak</span>
+              </div>
+              <div class="row" style="margin-top:3px;gap:4px">
+                <div class="chip chip-amber"><div class="chip-dot" style="background:#F59E0B"></div>In Progress</div>
+                <span class="caption">12 Apr 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fab">+</div>
+          <div class="bottom-nav">
+            <div class="nav-item active"><div class="nav-icon active"></div>Dashboard</div>
+            <div class="nav-item"><div class="nav-icon"></div>Tiket</div>
+            <div class="nav-item"><div class="nav-icon"></div>Profil</div>
+          </div>
+        </div>
+      </div>
+      <div class="annotations">
+        <div class="annotation"><div class="annotation-line"></div>4 stat cards + FAB button</div>
+        <div class="annotation"><div class="annotation-line"></div>Bottom nav 3 items</div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 5: TICKET LIST ===================== -->
+    <div class="frame-wrapper">
+      <div class="frame-label">
+        <div class="frame-label-num">5</div>
+        <span class="frame-name">Daftar Tiket</span>
+      </div>
+      <div class="phone-frame" style="position:relative">
+        <div class="phone-notch">
+          <div class="notch-speaker"></div>
+          <div class="notch-camera"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;height:100%">
+          <div class="sb" style="padding-top:18px;height:32px"></div>
+          <div style="background:var(--navy);padding:8px 12px 0;color:white">
+            <div class="row between" style="margin-bottom:8px">
+              <span style="font-size:11px;font-weight:600">Daftar Tiket</span>
+              <div style="position:relative">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="6" r="4" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="tab-bar" style="background:transparent;border-bottom:1px solid rgba(255,255,255,0.15)">
+              <div class="tab active" style="color:white;font-weight:600">Semua</div>
+              <div class="tab" style="color:rgba(255,255,255,0.5)">Open</div>
+              <div class="tab" style="color:rgba(255,255,255,0.5)">Progress</div>
+              <div class="tab" style="color:rgba(255,255,255,0.5)">Selesai</div>
+            </div>
+          </div>
+
+          <div class="screen-body" style="gap:6px">
+            <div class="search-bar">
+              <div class="search-icon"></div>
+              <span style="font-size:8.5px;color:var(--text-3)">Cari tiket...</span>
+              <div style="margin-left:auto;display:flex;gap:5px;align-items:center">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M4 8h8M6 12h4" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+
+            <!-- Ticket cards -->
+            <div class="card" style="padding:8px 10px">
+              <div class="row between" style="margin-bottom:4px">
+                <span style="font-size:7.5px;color:var(--text-3);font-family:'JetBrains Mono',monospace">#TKT-001</span>
+                <div class="chip chip-red">High</div>
+              </div>
+              <p class="title-xs" style="margin-bottom:4px">Koneksi internet tidak stabil di lab A</p>
+              <div class="row between">
+                <div class="chip chip-blue"><div class="chip-dot" style="background:#3B82F6"></div>Open</div>
+                <span class="caption">13 Apr 2026</span>
+              </div>
+            </div>
+
+            <div class="card" style="padding:8px 10px">
+              <div class="row between" style="margin-bottom:4px">
+                <span style="font-size:7.5px;color:var(--text-3);font-family:'JetBrains Mono',monospace">#TKT-002</span>
+                <div class="chip chip-amber">Medium</div>
+              </div>
+              <p class="title-xs" style="margin-bottom:4px">Printer tidak bisa digunakan lantai 2</p>
+              <div class="row between">
+                <div class="chip chip-amber"><div class="chip-dot" style="background:#F59E0B"></div>In Progress</div>
+                <span class="caption">12 Apr 2026</span>
+              </div>
+            </div>
+
+            <div class="card" style="padding:8px 10px">
+              <div class="row between" style="margin-bottom:4px">
+                <span style="font-size:7.5px;color:var(--text-3);font-family:'JetBrains Mono',monospace">#TKT-003</span>
+                <div class="chip chip-red">High</div>
+              </div>
+              <p class="title-xs" style="margin-bottom:4px">Akses sistem akademik error</p>
+              <div class="row between">
+                <div class="chip chip-green"><div class="chip-dot" style="background:#10B981"></div>Resolved</div>
+                <span class="caption">10 Apr 2026</span>
+              </div>
+            </div>
+
+            <div class="card" style="padding:8px 10px">
+              <div class="row between" style="margin-bottom:4px">
+                <span style="font-size:7.5px;color:var(--text-3);font-family:'JetBrains Mono',monospace">#TKT-004</span>
+                <div class="chip chip-gray">Low</div>
+              </div>
+              <p class="title-xs" style="margin-bottom:4px">Proyektor ruang rapat mati</p>
+              <div class="row between">
+                <div class="chip chip-blue"><div class="chip-dot" style="background:#3B82F6"></div>Open</div>
+                <span class="caption">9 Apr 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fab">+</div>
+          <div class="bottom-nav">
+            <div class="nav-item"><div class="nav-icon"></div>Dashboard</div>
+            <div class="nav-item active"><div class="nav-icon active"></div>Tiket</div>
+            <div class="nav-item"><div class="nav-icon"></div>Profil</div>
+          </div>
+        </div>
+      </div>
+      <div class="annotations">
+        <div class="annotation"><div class="annotation-line"></div>4 tabs filter + search bar</div>
+        <div class="annotation"><div class="annotation-line"></div>Ticket card w/ status badge</div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 6: TICKET DETAIL ===================== -->
+    <div class="frame-wrapper">
+      <div class="frame-label">
+        <div class="frame-label-num">6</div>
+        <span class="frame-name">Detail Tiket</span>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-notch">
+          <div class="notch-speaker"></div>
+          <div class="notch-camera"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;height:100%">
+          <div class="sb" style="padding-top:18px;height:32px"></div>
+          <div class="appbar">
+            <div class="appbar-back">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px">#TKT-001</span>
+            <div class="appbar-action"><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="screen-body">
+            <!-- Ticket info -->
+            <div class="card" style="padding:8px 10px">
+              <p class="title-xs" style="margin-bottom:5px">Koneksi internet tidak stabil di laboratorium komputer A</p>
+              <div class="row" style="gap:4px;margin-bottom:6px">
+                <div class="chip chip-blue">Open</div>
+                <div class="chip chip-red">High</div>
+              </div>
+              <div class="divider" style="margin:5px 0"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+                <div><div class="caption">Tanggal</div><div class="body-xs" style="margin-top:1px">13 Apr 2026</div></div>
+                <div><div class="caption">Diajukan</div><div class="body-xs" style="margin-top:1px">John Doe</div></div>
+                <div><div class="caption">Kategori</div><div class="body-xs" style="margin-top:1px">Jaringan</div></div>
+                <div><div class="caption">Ditangani</div><div class="body-xs" style="margin-top:1px">Tim IT</div></div>
+              </div>
+            </div>
+
+            <!-- Status tracking -->
+            <div class="card" style="padding:8px 10px">
+              <div class="section-title" style="margin-bottom:6px">Tracking Status</div>
+              <div style="display:flex;gap:8px">
+                <div style="display:flex;flex-direction:column;align-items:center">
+                  <div class="timeline-dot" style="background:#10B981"></div>
+                  <div class="timeline-line done"></div>
+                  <div class="timeline-dot" style="background:#10B981"></div>
+                  <div class="timeline-line"></div>
+                  <div class="timeline-dot" style="background:var(--border)"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div>
+                    <p class="body-sm" style="font-weight:600">Tiket Dibuat</p>
+                    <p class="caption">13 Apr · 09:00 WIB</p>
+                  </div>
+                  <div>
+                    <p class="body-sm" style="font-weight:600">Tiket Diterima</p>
+                    <p class="caption">13 Apr · 09:05 WIB</p>
+                  </div>
+                  <div>
+                    <p class="body-xs" style="color:var(--text-3)">Selesai — menunggu</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comments -->
+            <div class="section-title">Komentar</div>
+            <div style="display:flex;gap:6px;align-items:flex-start">
+              <div class="avatar" style="width:20px;height:20px;font-size:7px">H</div>
+              <div style="flex:1">
+                <div class="comment-bubble">Tiket Anda sudah kami terima dan sedang diproses.</div>
+                <p class="caption" style="margin-top:2px">Helpdesk · 09:00</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:flex-start">
+              <div class="avatar" style="width:20px;height:20px;font-size:7px;background:var(--accent)">J</div>
+              <div style="flex:1">
+                <div class="comment-bubble">Masalah ini terjadi sejak kemarin pagi.</div>
+                <p class="caption" style="margin-top:2px">John Doe · 09:15</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reply bar -->
+          <div style="border-top:1px solid var(--border);display:flex;align-items:center;gap:6px;padding:6px 10px;background:white">
+            <div style="flex:1;border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:8px;color:var(--text-3)">Tulis komentar...</div>
+            <div style="width:22px;height:22px;background:var(--navy);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M14 2L2 7l5 3 3 5 4-13z" fill="white"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="annotations">
+        <div class="annotation"><div class="annotation-line"></div>Timeline tracker 3 steps</div>
+        <div class="annotation"><div class="annotation-line"></div>Comment + reply input</div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 7: CREATE TICKET ===================== -->
+    <div class="frame-wrapper">
+      <div class="frame-label">
+        <div class="frame-label-num">7</div>
+        <span class="frame-name">Buat Tiket</span>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-notch">
+          <div class="notch-speaker"></div>
+          <div class="notch-camera"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;height:100%">
+          <div class="sb" style="padding-top:18px;height:32px"></div>
+          <div class="appbar">
+            <div class="appbar-back">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span>Buat Tiket Baru</span>
+            <div style="width:18px"></div>
+          </div>
+
+          <div class="screen-body">
+            <div class="info-banner">
+              💡 Isi formulir dengan lengkap agar tiket dapat ditangani lebih cepat.
+            </div>
+
+            <div>
+              <div class="input-label">Judul Keluhan <span style="color:var(--accent)">*</span></div>
+              <div class="input">Deskripsi singkat masalah Anda</div>
+            </div>
+
+            <div>
+              <div class="input-label">Kategori <span style="color:var(--accent)">*</span></div>
+              <div class="input" style="justify-content:space-between">
+                <span style="color:var(--text-1)">Jaringan / Internet</span>
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+
+            <div>
+              <div class="input-label">Prioritas <span style="color:var(--accent)">*</span></div>
+              <div class="grid3">
+                <div class="prio-btn" style="border-color:#22C55E;color:#065F46;background:#D1FAE5">↓ Low</div>
+                <div class="prio-btn" style="border-color:#1A3557;color:white;background:#1A3557;border-width:2px">— Medium</div>
+                <div class="prio-btn" style="border-color:#EF4444;color:#991B1B;background:#FEE2E2">↑ High</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="input-label">Deskripsi Detail <span style="color:var(--accent)">*</span></div>
+              <div class="input" style="height:42px;align-items:flex-start;padding-top:6px">Jelaskan masalah secara rinci...</div>
+            </div>
+
+            <div>
+              <div class="input-label">Lampiran (Opsional)</div>
+              <div class="attach-area">
+                <div class="attach-icon">
+                  <svg width="8" height="8" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4 6l4-4 4 4" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/><path d="M2 14h12" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <span>Tambah Foto / File</span>
+                <span style="font-size:7px">PNG, JPG, PDF hingga 5MB</span>
+              </div>
+            </div>
+
+            <div class="btn btn-accent" style="margin-top:2px">Kirim Tiket →</div>
+          </div>
+        </div>
+      </div>
+      <div class="annotations">
+        <div class="annotation"><div class="annotation-line"></div>Priority selector 3-way</div>
+        <div class="annotation"><div class="annotation-line"></div>Attachment dashed zone</div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 8: PROFILE ===================== -->
+    <div class="frame-wrapper">
+      <div class="frame-label">
+        <div class="frame-label-num">8</div>
+        <span class="frame-name">Profil</span>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-notch">
+          <div class="notch-speaker"></div>
+          <div class="notch-camera"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;height:100%">
+          <div class="sb" style="padding-top:18px;height:32px"></div>
+          <div class="appbar">
+            <div style="width:18px"></div>
+            <span>Profil</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1.5" fill="rgba(255,255,255,0.7)"/><circle cx="8" cy="8" r="1.5" fill="rgba(255,255,255,0.7)"/><circle cx="8" cy="12" r="1.5" fill="rgba(255,255,255,0.7)"/></svg>
+          </div>
+
+          <!-- Profile header -->
+          <div style="background:var(--navy);padding:16px 14px 14px;display:flex;flex-direction:column;align-items:center;gap:5px">
+            <div style="position:relative">
+              <div class="avatar" style="width:40px;height:40px;font-size:13px;font-weight:700">JD</div>
+              <div style="position:absolute;bottom:-1px;right:-1px;width:14px;height:14px;background:var(--accent);border-radius:50%;border:2px solid var(--navy);display:flex;align-items:center;justify-content:center">
+                <svg width="6" height="6" viewBox="0 0 10 10" fill="none"><path d="M1 7L3 9 9 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <p style="color:white;font-size:11px;font-weight:600">John Doe</p>
+            <p style="color:rgba(255,255,255,0.5);font-size:8px">john.doe@student.unair.ac.id</p>
+            <div style="background:rgba(255,107,53,0.2);border:1px solid rgba(255,107,53,0.35);border-radius:20px;padding:2px 10px">
+              <span style="font-size:8px;color:#FF8F67;font-weight:500">User</span>
+            </div>
+          </div>
+
+          <!-- Mini stats -->
+          <div style="display:flex;gap:0;background:white;border-bottom:1px solid var(--border)">
+            <div style="flex:1;text-align:center;padding:7px 4px;border-right:1px solid var(--border)">
+              <div style="font-size:14px;font-weight:700;color:var(--navy)">24</div>
+              <div class="caption">Total</div>
+            </div>
+            <div style="flex:1;text-align:center;padding:7px 4px;border-right:1px solid var(--border)">
+              <div style="font-size:14px;font-weight:700;color:#1D4ED8">8</div>
+              <div class="caption">Open</div>
+            </div>
+            <div style="flex:1;text-align:center;padding:7px 4px">
+              <div style="font-size:14px;font-weight:700;color:#065F46">10</div>
+              <div class="caption">Resolved</div>
+            </div>
+          </div>
+
+          <!-- Settings list -->
+          <div style="padding:8px 10px;display:flex;flex-direction:column;gap:5px;flex:1;background:var(--bg-2)">
+            <p style="font-size:7px;color:var(--text-3);letter-spacing:1px;font-weight:600;text-transform:uppercase;padding:2px 0">Akun</p>
+            <div class="card" style="padding:6px 8px">
+              <div class="row between"><span class="body-sm">Edit Profil</span><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="card" style="padding:6px 8px">
+              <div class="row between"><span class="body-sm">Ganti Password</span><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="card" style="padding:6px 8px">
+              <div class="row between"><span class="body-sm">Notifikasi</span><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            </div>
+            <p style="font-size:7px;color:var(--text-3);letter-spacing:1px;font-weight:600;text-transform:uppercase;padding:4px 0 2px">Tampilan</p>
+            <div class="card" style="padding:6px 8px">
+              <div class="row between">
+                <span class="body-sm">Mode Gelap</span>
+                <div class="switch"><div class="switch-knob"></div></div>
+              </div>
+            </div>
+            <div class="card" style="padding:6px 8px;border-color:#FECACA;background:#FEF2F2">
+              <div class="row between"><span class="body-sm" style="color:#B91C1C">Keluar</span><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="#B91C1C" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            </div>
+            <p class="caption" style="text-align:center;margin-top:2px">E-Ticketing Helpdesk v1.0.0 · © 2026 Universitas Airlangga</p>
+          </div>
+
+          <div class="bottom-nav">
+            <div class="nav-item"><div class="nav-icon"></div>Dashboard</div>
+            <div class="nav-item"><div class="nav-icon"></div>Tiket</div>
+            <div class="nav-item active"><div class="nav-icon active"></div>Profil</div>
+          </div>
+        </div>
+      </div>
+      <div class="annotations">
+        <div class="annotation"><div class="annotation-line"></div>Profile header + 3 stats</div>
+        <div class="annotation"><div class="annotation-line"></div>Settings list + dark mode toggle</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Color tokens -->
+  <div style="max-width:1200px;margin:56px auto 0;padding:0 8px">
+    <p style="font-size:10px;color:var(--label-color);font-family:'JetBrains Mono',monospace;margin-bottom:14px">// Design Tokens</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="width:20px;height:20px;background:#1A3557;border-radius:5px;border:1px solid rgba(255,255,255,0.1)"></div>
+        <span style="font-size:9px;color:rgba(255,255,255,0.4);font-family:'JetBrains Mono',monospace">Navy #1A3557</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="width:20px;height:20px;background:#FF6B35;border-radius:5px;border:1px solid rgba(255,255,255,0.1)"></div>
+        <span style="font-size:9px;color:rgba(255,255,255,0.4);font-family:'JetBrains Mono',monospace">Accent #FF6B35</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="width:20px;height:20px;background:#3B82F6;border-radius:5px;border:1px solid rgba(255,255,255,0.1)"></div>
+        <span style="font-size:9px;color:rgba(255,255,255,0.4);font-family:'JetBrains Mono',monospace">Open #3B82F6</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="width:20px;height:20px;background:#F59E0B;border-radius:5px;border:1px solid rgba(255,255,255,0.1)"></div>
+        <span style="font-size:9px;color:rgba(255,255,255,0.4);font-family:'JetBrains Mono',monospace">Progress #F59E0B</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="width:20px;height:20px;background:#10B981;border-radius:5px;border:1px solid rgba(255,255,255,0.1)"></div>
+        <span style="font-size:9px;color:rgba(255,255,255,0.4);font-family:'JetBrains Mono',monospace">Resolved #10B981</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="width:20px;height:20px;background:#EF4444;border-radius:5px;border:1px solid rgba(255,255,255,0.1)"></div>
+        <span style="font-size:9px;color:rgba(255,255,255,0.4);font-family:'JetBrains Mono',monospace">High #EF4444</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
